@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --background-primary: #0B0A0A;
+  --background-navigation: #151414;
+  --background-card: #151414;
+  --background-elevated: #201E1E;
+  --background-hover: #2A2727;
+
+  --brand-red: #E92B2A;
+  --brand-red-hover: #FF3B3A;
+  --brand-red-soft: rgba(233, 43, 42, 0.14);
+
+  --active-blue: #2196F3;
+  --active-blue-hover: #42A5F5;
+  --active-blue-soft: rgba(33, 150, 243, 0.14);
+
+  --text-primary: #FAFAFA;
+  --text-secondary: #AAA6A6;
+  --text-muted: #706C6C;
+
+  --border-default: #2A2727;
+  --border-strong: #3A3636;
+
+  --success: #35C47C;
+  --warning: #CF8316;
+  --danger: #E92B2A;
+  --information: #2196F3;
+}
+
+body {
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+/* LIGHT THEME VARIABLE OVERRIDES & CLASS ADAPTATIONS */
+html.light {
+  --background-primary: #F9FAFB;
+  --background-navigation: #FFFFFF;
+  --background-card: #FFFFFF;
+  --background-elevated: #F3F4F6;
+  --background-hover: #E5E7EB;
+
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --text-muted: #8E8E93;
+
+  --border-default: #E5E7EB;
+  --border-strong: #D1D5DB;
+}
+
+/* TAILWIND CLASS OVERRIDES FOR LIGHT MODE */
+html.light .bg-\[\#0B0A0A\] {
+  background-color: var(--background-primary) !important;
+}
+html.light .bg-\[\#151414\] {
+  background-color: var(--background-card) !important;
+}
+html.light .bg-\[\#1F1E1E\] {
+  background-color: var(--background-elevated) !important;
+}
+html.light .bg-\[\#201E1E\] {
+  background-color: var(--background-elevated) !important;
+}
+html.light .bg-\[\#2A2727\] {
+  background-color: var(--background-hover) !important;
+}
+
+/* Form inputs & dropdown option overrides */
+html.light input,
+html.light select,
+html.light select option {
+  background-color: var(--background-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-default) !important;
+}
+
+html.light select option {
+  background-color: var(--background-card) !important;
+}
+
+/* Border overrides */
+html.light .border-\[\#2A2727\] {
+  border-color: var(--border-default) !important;
+}
+html.light .border-\[\#3A3636\] {
+  border-color: var(--border-strong) !important;
+}
+html.light .divide-\[\#2A2727\] > * + * {
+  border-color: var(--border-default) !important;
+}
+html.light .divide-\[\#3A3636\] > * + * {
+  border-color: var(--border-strong) !important;
+}
+
+/* Text overrides */
+html.light .text-\[\#FAFAFA\] {
+  color: var(--text-primary) !important;
+}
+html.light .text-\[\#AAA6A6\] {
+  color: var(--text-secondary) !important;
+}
+html.light .text-\[\#706C6C\] {
+  color: var(--text-muted) !important;
+}
+
+/* Handle white text in light theme */
+html.light .text-white:not(.bg-\[\#E92B2A\]):not(.bg-red-600):not(.bg-red-500):not(.bg-\[\#2196F3\]):not(.bg-blue-600):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-green-600):not(.bg-orange-500):not(.bg-yellow-500):not(.bg-amber-500):not(.bg-purple-600) {
+  color: var(--text-primary) !important;
+}
+
+/* Ensure white text is retained on colored badges, buttons, etc. */
+html.light .bg-\[\#E92B2A\] .text-white,
+html.light .bg-red-600 .text-white,
+html.light .bg-red-500 .text-white,
+html.light .bg-\[\#2196F3\] .text-white,
+html.light .bg-blue-600 .text-white,
+html.light .bg-green-600 .text-white,
+html.light .bg-emerald-600 .text-white,
+html.light .bg-emerald-500 .text-white,
+html.light .bg-orange-500 .text-white,
+html.light .bg-yellow-500 .text-white,
+html.light .bg-amber-500 .text-white,
+html.light .bg-purple-600 .text-white,
+html.light button.bg-\[\#E92B2A\] *,
+html.light button.bg-red-600 *,
+html.light button.bg-red-500 *,
+html.light button.bg-\[\#2196F3\] *,
+html.light button.bg-blue-600 *,
+html.light .bg-gradient-to-r.from-red-600.to-red-500 * {
+  color: #FAFAFA !important;
+}
+
+/* Specific component fixes for shadow, scrollbar & charts */
+html.light ::-webkit-scrollbar-track {
+  background: var(--background-primary) !important;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: var(--border-strong) !important;
+}
+
+html.light line[stroke="#2A2727"],
+html.light path[stroke="#2A2727"] {
+  stroke: var(--border-default) !important;
+}
+
+html.light .recharts-default-tooltip {
+  background-color: var(--background-card) !important;
+  border-color: var(--border-default) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+}
+html.light .recharts-default-tooltip * {
+  color: var(--text-primary) !important;
+}
+
+/* Background opacity color tweaks for light mode */
+html.light .bg-\[\#0B0A0A\]\/40 {
+  background-color: rgba(249, 250, 251, 0.4) !important;
+}
+html.light .bg-red-950\/20 {
+  background-color: rgba(233, 43, 42, 0.08) !important;
+}
+html.light .bg-\[\#2196F3\]\/10 {
+  background-color: rgba(33, 150, 243, 0.08) !important;
+}
+
+/* Custom scrollbar to keep layout clean and cinematic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

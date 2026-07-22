@@ -1,0 +1,6 @@
+{
+  "name": "Spongein EMIS+",
+  "description": "A premium, enterprise-grade dark-first Education Management Information System with South African national, provincial, district, school, teacher, parent, and learner portals, powered by Spongein Intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
